@@ -1,0 +1,129 @@
+﻿@rendermode InteractiveServer
+@using LucideBlazor
+@using PamEvents.Models.ViewModels
+
+
+<div class="form-container w-full md:w-[60%] flex flex-col justify-center gap-6">
+    <div class="form-header flex mb-3 items-center gap-2">
+        <LucideIcon Name="earth" Size="50" ClassName="text-primary"/>
+        <span class="text-2xl font-bold">EventSphere</span>
+    </div>
+    <div class="">
+        <p class="text-3xl font-medium mb-2">Create an account</p>
+        <p class="text-gray-600">Choose you account type and enter your details to get started.</p>
+    </div>
+    <EditForm Model="@registerModel" OnValidSubmit="SubmitForm" Enhance>
+        <div class="mt-4 flex gap-2">
+            <div @onclick="() => ChangeActiveSignupType(1)" class="@TypeOne">
+                <LucideIcon Name="airplay" Size="30" ClassName="@TypeTextOne"/>
+                <p class="text-gray-600">Organizer</p>
+            </div>
+            <div @onclick="() => ChangeActiveSignupType(2)" id="2" class="@TypeTwo">
+                <LucideIcon Name="calendar-arrow-down" Size="30" ClassName="@TypeTextTwo"/>
+                <p class="text-gray-600">Attendee</p>
+            </div>
+        </div>
+        <div class="mt-6">
+            <div>
+                <label for="fullName">Full Name: </label>
+            </div>
+            <InputText 
+                id="fullName" 
+                @bind-Value="registerModel.FullName"
+                class="inputs"
+                />
+        </div>
+        <div>
+            <div>
+                <label for="email">Email: </label>
+            </div>
+            <InputText 
+                id="email" 
+                @bind-Value="registerModel.Email"
+                class="inputs"
+                />
+        </div>
+        <div>
+            <div class="flex justify-between">
+                <label for="password">Password: </label>
+            </div>
+            
+            <div class="relative">
+                <InputText
+                    id="password"
+                    @bind-Value="registerModel.Password"
+                    type="@(showPassword ? "text" : "password")"
+                    class="inputs pr-10"
+                />
+                <button type="button" @onclick="() => showPassword = !showPassword"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                    <LucideIcon Name="@(showPassword ? "eye-off" : "eye")" Size="18" />
+                </button>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button class="submit">Log in</button>
+        </div>
+        <div class="my-8 flex items-center gap-3">
+            <div class="flex-1 border-t border-gray-300"></div>
+            <span class="text-sm text-gray-400">OR CONTINUE WITH</span>
+            <div class="flex-1 border-t border-gray-300"></div>
+        </div>
+        <div class="mt-4 flex gap-2">
+            <a class="flex flex-1 items-center justify-center gap-2 py-2 border border-gray-200 rounded-md cursor-pointer hover:bg-gray-50">
+                <span><FacebookIcon /></span>
+                <span>Facebook</span>
+            </a>
+            <a class="flex flex-1 items-center justify-center gap-2 py-2 border border-gray-200 rounded-md cursor-pointer hover:bg-gray-50">
+                <span><FacebookIcon /></span>
+                <span>Google</span>
+            </a>
+        </div>
+        <div class="mt-8 flex justify-center">
+            <p class="text-gray-600">Already have an account? <a class="text-primary cursor-pointer">Log in</a></p>
+        </div>
+        <div class="mt-8 flex justify-center">
+            <p class="text-gray-600 text-center">By creating an account, you agree to our <a class="text-primary cursor-pointer">Terms of service</a>
+            <span>and</span><a class="text-primary cursor-pointer" href="/"> Privacy Policy.</a></p>
+        </div>
+    </EditForm>
+</div>
+
+
+
+@code {
+    [SupplyParameterFromForm]
+    private RegisterModel registerModel {get; set;} = new();
+
+    private string BaseClass => "signup-type flex flex-col flex-1 items-center justify-center gap-2 py-2 h-24 border rounded-md cursor-pointer";
+    private string BaseTextClass = string.Empty;
+    private int ActiveSignupType = 1;
+    private string TypeOne => ActiveSignupType == 1 
+        ? $"{BaseClass} signup-type-active" 
+        : $"{BaseClass} border-gray-200";
+
+    private string TypeTwo => ActiveSignupType == 2 
+        ? $"{BaseClass} signup-type-active" 
+        : $"{BaseClass} border-gray-200";
+
+    private string TypeTextOne => ActiveSignupType == 1
+        ? $"text-primary"
+        : $"text-gray-600";
+
+    private string TypeTextTwo => ActiveSignupType == 2
+        ? $"text-primary"
+        : $"text-gray-600";
+
+    private bool showPassword = false;
+
+    private void SubmitForm()
+    {
+        Console.WriteLine("Form was submitted");
+    }
+
+    
+    private void ChangeActiveSignupType(int id)
+    {
+        ActiveSignupType = id;
+    }
+}

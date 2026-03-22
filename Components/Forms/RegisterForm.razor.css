@@ -1,0 +1,11 @@
+.signup-type{
+
+}
+.signup-type-active{
+    border: 1px solid var(--color-primary);
+    background: var(--color-shaded);
+}
+
+.active-type{
+    color: var(--color-primary);
+}

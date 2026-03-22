@@ -1,0 +1,32 @@
+@using PamEvents.Services
+@rendermode InteractiveServer
+@inject SidebarState SidebarState
+
+<div>
+    <div class="border border-gray-200 py-3">
+        <button @onclick="SidebarState.Toggle" class="p-4">
+            <LucideIcon Name="@(SidebarState.IsCollapsed ? "panel-left-open" : "panel-left-close")" />
+        </button>
+    </div>
+    
+
+    <nav class="flex flex-col my-6 gap-2 p-2">
+        @foreach(var item in menuItems){
+            <NavLink ActiveClass="active-nav-link" href="@item.Link" class="flex items-center gap-3 p-3 rounded-md hover:bg-gray-100 cursor-pointer text-gray-500">
+                <LucideIcon Name="@item.IconName" Size="20" />
+                @if (!SidebarState.IsCollapsed)
+                {
+                    <span class="text-xl">@item.Name</span>
+                }
+            </NavLink>
+        }
+    </nav>
+</div>
+
+@code {
+    private List<MenuItem> menuItems;
+    protected override void OnInitialized()
+    {
+        menuItems = MenuProvider.MenuItems;
+    }
+}

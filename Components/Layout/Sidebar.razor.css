@@ -1,0 +1,4 @@
+::deep .active-nav-link {
+    background: var(--color-shaded);
+    color: var(--color-primary)
+}

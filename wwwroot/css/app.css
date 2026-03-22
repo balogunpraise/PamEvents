@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme{
+    --color-primary : #2563EB;
+    --color-shaded: #F2F5FA;
+    --color-success: #10B981;
+    --color-pending: #F59E0B;
+    --color-secondary: #FFFFFF;
+}
+
+@layer components{
+    .inputs{
+        @apply w-full rounded-md h-10 p-2 border-[1px] border-gray-200
+        bg-secondary  my-2.5 outline-none
+    }
+
+    .submit{
+        @apply w-full py-2 bg-primary rounded-md text-secondary
+    }
+}

@@ -1,0 +1,21 @@
+@inherits LayoutComponentBase
+@inject SidebarState SidebarState
+@implements IDisposable
+
+<main class="flex h-screen w-screen overflow-hidden">
+    <div class="@(SidebarState.IsCollapsed ? "w-16" : "w-64") shrink-0 transition-all duration-300">
+        <Sidebar />
+    </div>
+    <div class="flex-1 min-w-0 bg-shaded overflow-auto">
+        <Navbar />
+        @Body
+    </div>
+</main>
+
+@code {
+    protected override void OnInitialized()
+        => SidebarState.OnChange += StateHasChanged;
+
+    public void Dispose()
+        => SidebarState.OnChange -= StateHasChanged;
+}

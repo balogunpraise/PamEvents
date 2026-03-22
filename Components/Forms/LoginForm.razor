@@ -1,0 +1,82 @@
+@rendermode InteractiveServer
+@using LucideBlazor
+@using PamEvents.Models.ViewModels
+
+
+<div class="form-container w-full md:w-[60%] flex flex-col justify-center gap-6">
+    <div class="form-header flex mb-3 items-center gap-2">
+        <LucideIcon Name="earth" Size="50" ClassName="text-primary"/>
+        <span class="text-2xl font-bold">EventSphere</span>
+    </div>
+    <div class="">
+        <p class="text-3xl font-medium mb-2">Log in</p>
+        <p class="text-gray-600">Enter your details to access your account.</p>
+    </div>
+    <EditForm Model="@loginModel" OnValidSubmit="SubmitForm" Enhance>
+        <div>
+            <div>
+                <label for="email">Email: </label>
+            </div>
+            <InputText 
+                id="email" 
+                @bind-Value="loginModel.Email"
+                class="inputs"
+                />
+        </div>
+        <div>
+            <div class="flex justify-between">
+                <label for="password">Password: </label>
+                <p class="text-primary">Forgot password?</p>
+            </div>
+            
+            <div class="relative">
+                <InputText
+                    id="password"
+                    @bind-Value="loginModel.Password"
+                    type="@(showPassword ? "text" : "password")"
+                    class="inputs pr-10"
+                />
+                <button type="button" @onclick="() => showPassword = !showPassword"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                    <LucideIcon Name="@(showPassword ? "eye-off" : "eye")" Size="18" />
+                </button>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button class="submit">Log in</button>
+        </div>
+        <div class="my-8 flex items-center gap-3">
+            <div class="flex-1 border-t border-gray-300"></div>
+            <span class="text-sm text-gray-400">OR CONTINUE WITH</span>
+            <div class="flex-1 border-t border-gray-300"></div>
+        </div>
+        <div class="mt-4 flex gap-2">
+            <a class="flex flex-1 items-center justify-center gap-2 py-2 border border-gray-200 rounded-md cursor-pointer hover:bg-gray-50">
+                <span><FacebookIcon /></span>
+                <span>Facebook</span>
+            </a>
+            <a class="flex flex-1 items-center justify-center gap-2 py-2 border border-gray-200 rounded-md cursor-pointer hover:bg-gray-50">
+                <span><FacebookIcon /></span>
+                <span>Google</span>
+            </a>
+        </div>
+        <div class="mt-8 flex justify-center">
+            <p class="text-gray-600">Don't have an account? <a class="text-primary cursor-pointer">Sign up</a></p>
+        </div>
+    </EditForm>
+</div>
+
+
+
+@code {
+    [SupplyParameterFromForm]
+    private LoginModel loginModel {get; set;} = new();
+
+  
+    private bool showPassword = false;
+
+    private void SubmitForm()
+    {
+        Console.WriteLine("Form was submitted");
+    }
+}
